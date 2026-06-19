@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>shanks_ttv — Chat Analytics</title>
+    <meta name="description" content="Chat analytics dashboard for Twitch streamer shanks_ttv. Leaderboards, top chatters, emotes, and search.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Ambient glow effects -->
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+
+    <!-- Main Presenter Container -->
+    <div class="dashboard-wrapper">
+        <!-- Top Header & Tabs -->
+        <header class="db-header">
+            <div class="db-logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">shanks_ttv</span>
+                <span class="logo-badge">ANALYTICS</span>
+            </div>
+            
+            <nav class="db-nav-tabs">
+                <button class="nav-tab active" data-tab="tab-overview">Overview</button>
+                <button class="nav-tab" data-tab="tab-leaderboard">Top Chatters</button>
+                <button class="nav-tab" data-tab="tab-emotes">Top Emotes</button>
+                <button class="nav-tab" data-tab="tab-words">Popular Words</button>
+                <button class="nav-tab" data-tab="tab-search">Search Tool</button>
+            </nav>
+        </header>
+
+        <!-- Main Display Panel -->
+        <main class="db-content">
+            <!-- Tab 1: Overview -->
+            <section id="tab-overview" class="tab-pane active">
+                <div class="stats-large-grid" id="statsGrid">
+                    <div class="stat-large-card">
+                        <div class="stat-large-icon">💬</div>
+                        <div class="stat-large-value" id="totalMessages">—</div>
+                        <div class="stat-large-label">Total Messages</div>
+                    </div>
+                    <div class="stat-large-card">
+                        <div class="stat-large-icon">🎮</div>
+                        <div class="stat-large-value" id="totalStreams">—</div>
+                        <div class="stat-large-label">Streams Scraped</div>
+                    </div>
+                    <div class="stat-large-card">
+                        <div class="stat-large-icon">👥</div>
+                        <div class="stat-large-value" id="uniqueChatters">—</div>
+                        <div class="stat-large-label">Unique Chatters</div>
+                    </div>
+                    <div class="stat-large-card">
+                        <div class="stat-large-icon">📊</div>
+                        <div class="stat-large-value" id="avgPerStream">—</div>
+                        <div class="stat-large-label">Avg Messages / Stream</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 2: Leaderboard -->
+            <section id="tab-leaderboard" class="tab-pane">
+                <div class="leaderboard-full">
+                    <div class="podium-large" id="podium"></div>
+                    <div class="leaderboard-list-large scrollable" id="leaderboardList"></div>
+                </div>
+            </section>
+
+            <!-- Tab 3: Emotes -->
+            <section id="tab-emotes" class="tab-pane">
+                <div class="emotes-full scrollable">
+                    <div class="emotes-grid" id="emotesGrid"></div>
+                </div>
+            </section>
+
+            <!-- Tab 4: Words -->
+            <section id="tab-words" class="tab-pane">
+                <div class="words-full scrollable">
+                    <div class="words-list" id="wordsCloud"></div>
+                </div>
+            </section>
+
+            <!-- Tab 5: Search -->
+            <section id="tab-search" class="tab-pane">
+                <div class="search-full">
+                    <div class="search-box-large">
+                        <span class="search-icon-large">🔍</span>
+                        <input type="text" id="searchInput" placeholder="Search any word or term..." autocomplete="off">
+                        <button id="searchBtn" class="search-btn-large">Search</button>
+                    </div>
+                    <div class="search-results-large scrollable" id="searchResults">
+                        <div class="search-placeholder-large">
+                            <p>Type a word above to see who said it the most</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Loading overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <p class="loading-text">Loading chat data...</p>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

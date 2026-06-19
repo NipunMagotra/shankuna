@@ -1,0 +1,6 @@
+# Heavy binary folder
+bin/
+
+# Python cache
+__pycache__/
+*.pyc
