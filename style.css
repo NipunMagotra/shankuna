@@ -712,3 +712,63 @@ body {
 .scrollable::-webkit-scrollbar-thumb:hover {
     background: rgba(255, 255, 255, 0.18);
 }
+
+/* ========== ATTRIBUTION BADGE ========== */
+.attribution-badge {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    transition: all var(--transition-fast);
+}
+
+.attribution-badge strong {
+    color: var(--red-primary);
+    font-weight: 700;
+    transition: color var(--transition-fast);
+}
+
+.attribution-badge:hover {
+    border-color: var(--border-hover);
+    color: var(--text-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(255, 45, 85, 0.15);
+}
+
+.attribution-badge:hover strong {
+    color: #ff6b6b;
+}
+
+.attribution-badge .heart {
+    display: inline-block;
+    animation: heartBeat 1.2s infinite cubic-bezier(0.215, 0.610, 0.355, 1);
+}
+
+@keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+}
+
+@media (max-width: 900px) {
+    .attribution-badge {
+        bottom: 16px;
+        right: 16px;
+        padding: 6px 12px;
+        font-size: 11px;
+    }
+}
+
